@@ -2,12 +2,1129 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>fitpass-ui</title>
+    <title>FitPass Premium Mobile UI Kit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --primary: #2BB673;
+        --ink: #0F172A;
+        --muted: #64748B;
+        --line: #E5EAF0;
+        --canvas: #F8FAFC;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 12% 8%, rgba(43, 182, 115, 0.10), transparent 28%),
+          radial-gradient(circle at 88% 16%, rgba(15, 23, 42, 0.06), transparent 30%),
+          var(--canvas);
+        color: var(--ink);
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+        letter-spacing: 0;
+      }
+
+      .kit-shell {
+        width: max-content;
+        min-width: 100%;
+        padding: 32px;
+      }
+
+      .kit-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 393px);
+        gap: 36px 40px;
+        align-items: start;
+      }
+
+      .screen-label {
+        margin-bottom: 10px;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 800;
+        color: #111827;
+      }
+
+      .phone {
+        position: relative;
+        width: 393px;
+        height: 852px;
+        overflow: hidden;
+        border: 1px solid rgba(148, 163, 184, 0.20);
+        border-radius: 24px;
+        background: #FFFFFF;
+        box-shadow: 0 24px 70px rgba(15, 23, 42, 0.10);
+      }
+
+      .scroll {
+        height: 100%;
+        overflow: hidden;
+        padding: 20px 20px 86px;
+      }
+
+      .dark-screen {
+        color: #FFFFFF;
+        background: #020617;
+      }
+
+      .status {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 24px;
+        margin-bottom: 22px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .status-icons {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .bar {
+        display: block;
+        width: 16px;
+        height: 7px;
+        border: 1.5px solid currentColor;
+        border-radius: 2px;
+      }
+
+      .wifi {
+        width: 14px;
+        height: 10px;
+        border-top: 2px solid currentColor;
+        border-radius: 50%;
+      }
+
+      .signal {
+        display: flex;
+        align-items: flex-end;
+        gap: 2px;
+      }
+
+      .signal i {
+        display: block;
+        width: 3px;
+        background: currentColor;
+        border-radius: 2px;
+      }
+
+      .signal i:nth-child(1) { height: 4px; }
+      .signal i:nth-child(2) { height: 6px; }
+      .signal i:nth-child(3) { height: 8px; }
+      .signal i:nth-child(4) { height: 10px; }
+
+      .icon {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+      }
+
+      .icon-sm {
+        width: 15px;
+        height: 15px;
+      }
+
+      .icon-lg {
+        width: 26px;
+        height: 26px;
+      }
+
+      .circle-btn {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 999px;
+        background: rgba(248, 250, 252, 0.92);
+        color: #0F172A;
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+      }
+
+      .status-dot {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        place-items: center;
+        border-radius: 999px;
+        background: #ECFDF5;
+        color: var(--primary);
+      }
+
+      .mini-circle {
+        width: 32px;
+        height: 32px;
+      }
+
+      .profile-photo {
+        width: 88px;
+        height: 88px;
+      }
+
+      .trainer-avatar {
+        width: 56px;
+        height: 56px;
+        flex: 0 0 56px;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 22px 0 12px;
+      }
+
+      .section-title h3 {
+        font-size: 16px;
+        font-weight: 800;
+      }
+
+      .see-all {
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .soft-card {
+        border: 1px solid rgba(226, 232, 240, 0.92);
+        border-radius: 24px;
+        background: #FFFFFF;
+        box-shadow: 0 14px 38px rgba(15, 23, 42, 0.055);
+      }
+
+      .hair-card {
+        border: 1px solid rgba(226, 232, 240, 0.95);
+        border-radius: 18px;
+        background: #FFFFFF;
+      }
+
+      .green {
+        color: var(--primary);
+      }
+
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        border-radius: 14px;
+        background: var(--primary);
+        color: #FFFFFF;
+        font-size: 14px;
+        font-weight: 800;
+        box-shadow: 0 12px 28px rgba(43, 182, 115, 0.22);
+      }
+
+      .btn-muted {
+        background: #F8FAFC;
+        color: #0F172A;
+        box-shadow: none;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 30px;
+        padding: 0 12px;
+        border-radius: 999px;
+        background: #F1F5F9;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .pill.active {
+        background: rgba(43, 182, 115, 0.12);
+        color: var(--primary);
+      }
+
+      .amenity {
+        display: inline-flex;
+        align-items: center;
+        min-height: 24px;
+        padding: 0 9px;
+        border-radius: 999px;
+        background: #F1F5F9;
+        color: #334155;
+        font-size: 10px;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .bottom-nav {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0;
+        height: 76px;
+        border-top: 1px solid rgba(226, 232, 240, 0.92);
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        color: #64748B;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .nav-item.active {
+        color: var(--primary);
+      }
+
+      .nav-item .icon {
+        width: 22px;
+        height: 22px;
+        stroke-width: 2;
+      }
+
+      .hero-photo {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        background: #111827;
+      }
+
+      .hero-photo img,
+      .media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-photo::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+        background: linear-gradient(180deg, rgba(2, 6, 23, 0.02) 18%, rgba(2, 6, 23, 0.72) 100%);
+      }
+
+      .hero-content {
+        position: absolute;
+        inset: auto 16px 16px 16px;
+        z-index: 1;
+        color: #FFFFFF;
+      }
+
+      .input {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 46px;
+        padding: 0 14px;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        background: #FFFFFF;
+        color: #94A3B8;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .list-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #EEF2F7;
+      }
+
+      .list-row:last-child {
+        border-bottom: 0;
+      }
+
+      .thumb {
+        width: 64px;
+        height: 64px;
+        flex: 0 0 auto;
+        overflow: hidden;
+        border-radius: 16px;
+        background: #E2E8F0;
+      }
+
+      .mini-thumb {
+        width: 48px;
+        height: 48px;
+        overflow: hidden;
+        border-radius: 14px;
+        background: #E2E8F0;
+      }
+
+      .avatar {
+        width: 56px;
+        height: 56px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #E2E8F0;
+      }
+
+      .map-bg {
+        background:
+          linear-gradient(26deg, transparent 48%, rgba(43, 182, 115, 0.18) 49%, rgba(43, 182, 115, 0.18) 51%, transparent 52%),
+          linear-gradient(115deg, transparent 47%, rgba(148, 163, 184, 0.28) 48%, rgba(148, 163, 184, 0.28) 51%, transparent 52%),
+          linear-gradient(0deg, #EAF7F0, #F8FAFC);
+      }
+
+      .qr {
+        width: 174px;
+        height: 174px;
+        margin: 0 auto;
+        border: 14px solid #FFFFFF;
+        border-radius: 12px;
+        background-color: #FFFFFF;
+        background-image: url("https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=1&data=fitpass%3A%2F%2Fpass%2Funlimited%2Fsport-life-premium%2Fstanislav");
+        background-size: 146px 146px;
+        background-position: center;
+        background-repeat: no-repeat;
+        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+        image-rendering: pixelated;
+      }
+
+      .h-18 { height: 18px !important; }
+      .w-18 { width: 18px !important; }
+      .h-22 { height: 22px !important; }
+      .w-22 { width: 22px !important; }
+      .h-24 { height: 24px !important; }
+      .w-24 { width: 24px !important; }
+      .w-44 { width: 44px !important; }
+      .h-40 { height: 40px !important; }
+      .w-40 { width: 40px !important; }
+      .h-42 { height: 42px !important; }
+      .w-42 { width: 42px !important; }
+      .h-44 { height: 44px !important; }
+      .h-48 { height: 48px !important; }
+      .h-52 { height: 52px !important; }
+      .w-52 { width: 52px !important; }
+      .h-60 { height: 60px !important; }
+      .h-72 { height: 72px !important; }
+      .h-80 { height: 80px !important; }
+      .w-80 { width: 80px !important; }
+      .w-96 { width: 96px !important; }
+      .h-88 { height: 88px !important; }
+      .w-88 { width: 88px !important; }
+      .h-104 { height: 104px !important; }
+      .w-104 { width: 104px !important; }
+      .h-130 { height: 130px !important; }
+      .w-130 { width: 130px !important; }
+      .h-132 { height: 132px !important; }
+      .h-142 { height: 142px !important; }
+      .w-132 { width: 132px !important; }
+      .h-150 { height: 150px !important; }
+      .h-180 { height: 180px !important; }
+      .h-190 { height: 190px !important; }
+      .h-220 { height: 220px !important; }
+      .h-260 { height: 260px !important; }
+      .left-88 { left: 88px !important; }
+      .right-74 { right: 74px !important; }
+      .left-190 { left: 190px !important; }
+      .top-220 { top: 220px !important; }
+      .top-330 { top: 330px !important; }
+      .top-450 { top: 450px !important; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <main class="kit-shell">
+      <section class="kit-grid">
+        <article>
+          <div class="screen-label">1. Splash</div>
+          <div class="phone dark-screen">
+            <img class="absolute inset-0 h-full w-full object-cover opacity-70" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=90" alt="Fitness woman training" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-black/20 to-black/80"></div>
+            <div class="relative z-10 flex h-full flex-col p-7">
+              <div class="status text-white"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <div class="mt-auto">
+                <h1 class="text-[34px] font-extrabold leading-none"><span class="green">Fit</span>Pass</h1>
+                <p class="mt-8 text-[28px] font-extrabold leading-tight">Train.<br />Book.<br />Repeat.</p>
+                <p class="mt-4 max-w-[250px] text-[14px] font-medium leading-6 text-white/82">Обирай тренування, бронюй заняття та досягай своїх цілей разом з нами</p>
+                <div class="btn mt-12">Get Started</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">2. Onboarding 1</div>
+          <div class="phone dark-screen">
+            <img class="absolute inset-0 h-full w-full object-cover opacity-80" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=90" alt="Premium gym interior" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/0 via-black/10 to-black/75"></div>
+            <div class="relative z-10 flex h-full flex-col p-7">
+              <div class="status text-white"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <div class="mt-auto">
+                <h2 class="text-[28px] font-extrabold leading-tight">Train in the<br />best gyms</h2>
+                <p class="mt-3 text-[15px] font-medium leading-6 text-white/84">Book classes anywhere in your city.</p>
+                <div class="mt-12 flex items-center justify-between">
+                  <div class="flex gap-2"><span class="h-2 w-5 rounded-full bg-white"></span><span class="h-2 w-2 rounded-full bg-white/45"></span><span class="h-2 w-2 rounded-full bg-white/45"></span></div>
+                  <div class="grid h-52 w-52 place-items-center rounded-full bg-[#2BB673]"><svg viewBox="0 0 24 24" class="icon text-white"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">3. Onboarding 2</div>
+          <div class="phone dark-screen">
+            <img class="absolute inset-0 h-full w-full object-cover opacity-80" src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=900&q=90" alt="Woman strength workout" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/0 via-black/10 to-black/75"></div>
+            <div class="relative z-10 flex h-full flex-col p-7">
+              <div class="status text-white"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <div class="mt-auto">
+                <h2 class="text-[28px] font-extrabold leading-tight">Book instantly</h2>
+                <p class="mt-3 text-[15px] font-medium leading-6 text-white/84">Reserve your spot in seconds.</p>
+                <div class="mt-12 flex items-center justify-between">
+                  <div class="flex gap-2"><span class="h-2 w-2 rounded-full bg-white/45"></span><span class="h-2 w-5 rounded-full bg-white"></span><span class="h-2 w-2 rounded-full bg-white/45"></span></div>
+                  <div class="grid h-52 w-52 place-items-center rounded-full bg-[#2BB673]"><svg viewBox="0 0 24 24" class="icon text-white"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">4. Onboarding 3</div>
+          <div class="phone dark-screen">
+            <img class="absolute inset-0 h-full w-full object-cover opacity-80" src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=900&q=90" alt="Fitness high five" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/0 via-black/10 to-black/75"></div>
+            <div class="relative z-10 flex h-full flex-col p-7">
+              <div class="status text-white"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <div class="mt-auto">
+                <h2 class="text-[28px] font-extrabold leading-tight">One membership</h2>
+                <p class="mt-3 text-[15px] font-medium leading-6 text-white/84">Access dozens of fitness clubs.</p>
+                <div class="mt-12 flex items-center justify-between">
+                  <div class="flex gap-2"><span class="h-2 w-2 rounded-full bg-white/45"></span><span class="h-2 w-2 rounded-full bg-white/45"></span><span class="h-2 w-5 rounded-full bg-white"></span></div>
+                  <div class="grid h-52 w-52 place-items-center rounded-full bg-[#2BB673]"><svg viewBox="0 0 24 24" class="icon text-white"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">5. Login</div>
+          <div class="phone">
+            <div class="scroll flex flex-col">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <div class="mt-16 text-center">
+                <h2 class="text-2xl font-extrabold">Welcome back</h2>
+                <p class="mt-2 text-sm font-medium text-slate-500">Login to continue</p>
+              </div>
+              <div class="mt-10 space-y-4">
+                <div class="text-xs font-bold text-slate-500">Email</div>
+                <div class="input text-slate-900">stanislav@example.com</div>
+                <div class="flex justify-between text-xs font-bold text-slate-500"><span>Password</span><span class="green">Forgot?</span></div>
+                <div class="input justify-between text-slate-900"><span>••••••••••</span><svg viewBox="0 0 24 24" class="icon icon-sm text-slate-400"><path d="M2 12s3-6 10-6 10 6 10 6-3 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+                <div class="btn mt-7">Continue</div>
+              </div>
+              <div class="my-7 flex items-center gap-3 text-xs font-semibold text-slate-400"><span class="h-px flex-1 bg-slate-200"></span>or continue with<span class="h-px flex-1 bg-slate-200"></span></div>
+              <div class="grid grid-cols-3 gap-3">
+                <div class="hair-card grid h-48 place-items-center font-extrabold"></div>
+                <div class="hair-card grid h-48 place-items-center text-lg font-extrabold text-blue-500">G</div>
+                <div class="hair-card grid h-48 place-items-center text-lg font-extrabold text-blue-600">f</div>
+              </div>
+              <p class="mt-auto text-center text-xs font-semibold text-slate-500">Don’t have an account? <span class="green">Sign up</span></p>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">6. Register</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <h2 class="mt-10 text-[28px] font-extrabold leading-tight">Create your<br />FitPass account</h2>
+              <p class="mt-3 text-sm font-medium leading-6 text-slate-500">Start booking premium workouts across Kyiv today.</p>
+              <div class="mt-8 space-y-4">
+                <div class="input text-slate-900">Stanislav</div>
+                <div class="input text-slate-900">stanislav@example.com</div>
+                <div class="input text-slate-900">+380 67 200 12 45</div>
+                <div class="input justify-between text-slate-900"><span>••••••••••</span><svg viewBox="0 0 24 24" class="icon icon-sm text-slate-400"><path d="M2 12s3-6 10-6 10 6 10 6-3 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+              </div>
+              <div class="btn mt-8">Create account</div>
+              <div class="mt-6 rounded-3xl bg-emerald-50 p-4 text-xs font-semibold leading-5 text-emerald-700">Get 7 days of premium classes after registration.</div>
+              <p class="mt-20 text-center text-xs font-semibold text-slate-500">Already have an account? <span class="green">Log in</span></p>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">7. Home</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <div class="flex items-start justify-between">
+                <div><p class="text-sm font-semibold text-slate-500">Good morning 👋</p><h2 class="text-[22px] font-extrabold leading-tight">Stanislav</h2></div>
+                <div class="circle-btn bg-white"><svg viewBox="0 0 24 24" class="icon"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 7h18s-3 0-3-7"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+              </div>
+              <div class="mt-5 flex gap-2 overflow-hidden"><span class="pill active">For me</span><span class="pill">Today</span><span class="pill">My pass</span><span class="pill">QR</span></div>
+              <div class="mt-4 rounded-[24px] bg-gradient-to-br from-[#2BB673] to-[#168C50] p-4 text-white shadow-xl shadow-emerald-100">
+                <div class="flex items-start justify-between"><div><p class="text-xs font-semibold text-white/70">Active memberships</p><h3 class="mt-1 text-xl font-extrabold">Yoga Pass</h3></div><span class="rounded-full bg-white/18 px-3 py-1 text-[11px] font-extrabold">Active</span></div>
+                <div class="mt-4 grid grid-cols-3 gap-2 text-xs font-semibold text-white/82"><span><b class="text-lg text-white">12</b><br />days left</span><span><b class="text-lg text-white">6</b><br />visits left</span><span><b class="text-lg text-white">4</b><br />this week</span></div>
+                <div class="mt-4 h-7 rounded-full bg-white/20"><div class="h-7 w-3/5 rounded-full bg-white"></div></div>
+              </div>
+              <div class="section-title !mt-4"><h3>Next booking</h3><span class="see-all">Show QR</span></div>
+              <div class="hair-card flex gap-3 p-3">
+                <div class="thumb"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=500&q=80" alt="Yoga Flow" /></div>
+                <div class="min-w-0 flex-1"><div class="flex justify-between gap-2"><h4 class="text-sm font-extrabold">Yoga Flow</h4><span class="text-xs font-extrabold green">19:00</span></div><p class="text-xs font-semibold text-slate-500">Today · HiitWorks · Oksana</p><p class="mt-2 text-[11px] font-bold">Included with Yoga Pass</p></div>
+              </div>
+              <div class="mt-4 grid grid-cols-3 gap-3">
+                <div class="rounded-2xl bg-emerald-50 p-3 text-center"><b class="text-lg green">3</b><p class="text-[10px] font-bold text-slate-500">Visits</p></div>
+                <div class="rounded-2xl bg-slate-50 p-3 text-center"><b class="text-lg">1 850</b><p class="text-[10px] font-bold text-slate-500">Calories</p></div>
+                <div class="rounded-2xl bg-slate-50 p-3 text-center"><b class="text-lg">4h</b><p class="text-[10px] font-bold text-slate-500">Training</p></div>
+              </div>
+              <div class="section-title !mt-4"><h3>Recommended for your pass</h3><span class="see-all">See all</span></div>
+              <div class="space-y-3">
+                <div class="hair-card flex gap-3 p-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=500&q=80" alt="Yoga Stretch" /></div><div class="min-w-0 flex-1"><div class="flex justify-between gap-2"><h4 class="text-sm font-extrabold">Yoga Stretch</h4><span class="text-xs font-extrabold green">Tomorrow</span></div><p class="text-xs font-semibold text-slate-500">Sport Life Premium · 09:00</p><p class="mt-2 text-[11px] font-bold">Use pass <span class="float-right green">10 spots</span></p></div></div>
+              </div>
+              <div class="section-title !mt-4"><h3>Favorite trainers</h3><span class="see-all">See all</span></div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="hair-card p-3"><div class="flex items-center gap-2"><div class="avatar trainer-avatar"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=250&q=80" alt="Anna Ivanova" /></div><div><p class="text-sm font-extrabold">★ Anna</p><p class="text-[10px] font-bold text-slate-500">HIIT · 18:00</p></div></div></div>
+                <div class="hair-card p-3"><div class="flex items-center gap-2"><div class="avatar trainer-avatar"><img src="https://images.unsplash.com/photo-1603988363607-e1e4a66962c6?auto=format&fit=crop&w=250&q=80" alt="Oksana" /></div><div><p class="text-sm font-extrabold">★ Oksana</p><p class="text-[10px] font-bold text-slate-500">Yoga · 19:00</p></div></div></div>
+              </div>
+              <div class="section-title !mt-4"><h3>Favorite clubs</h3><span class="see-all">See all</span></div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="hair-card p-3"><div class="media h-60 overflow-hidden rounded-2xl"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=500&q=80" alt="Sport Life" /></div><p class="mt-2 text-xs font-extrabold">★ Sport Life</p><p class="text-[10px] font-semibold text-slate-500">2.4 km · Pool</p></div>
+                <div class="hair-card p-3"><div class="media h-60 overflow-hidden rounded-2xl"><img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=500&q=80" alt="HiitWorks" /></div><p class="mt-2 text-xs font-extrabold">★ HiitWorks</p><p class="text-[10px] font-semibold text-slate-500">1.8 km · Group</p></div>
+              </div>
+              <div class="mt-4 rounded-3xl bg-amber-50 p-4 text-xs font-extrabold text-amber-700">Recovery tip: after 3 workouts this week, mobility or yoga is your best next class.</div>
+            </div>
+            <nav class="bottom-nav">
+              <div class="nav-item active"><svg viewBox="0 0 24 24" class="icon"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>Home</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Explore</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>Bookings</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>Pass</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</div>
+            </nav>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">8. Explore</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <h2 class="text-[28px] font-extrabold leading-tight">Explore<br />workouts</h2>
+              <p class="mt-2 text-sm font-semibold leading-6 text-slate-500">Use your active pass, choose a category, or book by date and time.</p>
+              <div class="input mt-5"><svg viewBox="0 0 24 24" class="icon icon-sm"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search workouts...</div>
+              <div class="mt-6 space-y-3">
+                <div class="hero-photo h-150"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=80" alt="For me workouts" /><div class="hero-content"><span class="pill bg-white/20 text-white">Included in your Yoga pass</span><h3 class="mt-2 text-[22px] font-extrabold">For me</h3><p class="mt-1 text-xs font-semibold text-white/82">Only classes you can book now</p></div></div>
+                <div class="hero-photo h-150"><img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=700&q=80" alt="Workout categories" /><div class="hero-content"><span class="pill bg-white/20 text-white">Browse by type</span><h3 class="mt-2 text-[22px] font-extrabold">Categories</h3><p class="mt-1 text-xs font-semibold text-white/82">HIIT, Yoga, Pilates, Strength</p></div></div>
+                <div class="hero-photo h-150"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80" alt="Workout schedule" /><div class="hero-content"><span class="pill bg-white/20 text-white">Fast booking</span><h3 class="mt-2 text-[22px] font-extrabold">Schedule</h3><p class="mt-1 text-xs font-semibold text-white/82">Pick date, time and trainer</p></div></div>
+              </div>
+            </div>
+            <nav class="bottom-nav"><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>Home</div><div class="nav-item active"><svg viewBox="0 0 24 24" class="icon"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Explore</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>Bookings</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>Pass</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</div></nav>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">9. Workout Categories</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <h2 class="text-[26px] font-extrabold">Classes</h2>
+              <p class="mt-2 text-sm font-semibold text-slate-500">Choose how you want to start.</p>
+              <div class="mt-4 grid grid-cols-2 rounded-2xl bg-slate-100 p-1 text-center text-xs font-bold"><span class="rounded-xl bg-white py-2 green shadow-sm">Categories</span><span class="py-2 text-slate-500">Schedule</span></div>
+              <h2 class="mt-6 text-[24px] font-extrabold">Choose workout type</h2>
+              <p class="mt-2 text-sm font-semibold leading-5 text-slate-500">Tap a category to see its weekly schedule.</p>
+              <div class="mt-5 grid grid-cols-2 gap-3">
+                <div class="hero-photo h-142"><img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=500&q=80" alt="HIIT" /><div class="hero-content !bottom-3 !left-3 !right-3"><h4 class="text-lg font-extrabold">HIIT</h4><p class="text-[11px] font-semibold text-white/80">45 min · 480 kcal</p></div></div>
+                <div class="hero-photo h-142"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=500&q=80" alt="Yoga" /><div class="hero-content !bottom-3 !left-3 !right-3"><h4 class="text-lg font-extrabold">Yoga</h4><p class="text-[11px] font-semibold text-white/80">55 min · calm</p></div></div>
+                <div class="hero-photo h-142"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=500&q=80" alt="Strength" /><div class="hero-content !bottom-3 !left-3 !right-3"><h4 class="text-lg font-extrabold">Strength</h4><p class="text-[11px] font-semibold text-white/80">60 min · power</p></div></div>
+                <div class="hero-photo h-142"><img src="https://images.unsplash.com/photo-1517964603305-11c0f6f66012?auto=format&fit=crop&w=500&q=80" alt="Pilates" /><div class="hero-content !bottom-3 !left-3 !right-3"><h4 class="text-lg font-extrabold">Pilates</h4><p class="text-[11px] font-semibold text-white/80">50 min · core</p></div></div>
+              </div>
+              <div class="section-title"><h3>Popular goals</h3></div>
+              <div class="flex gap-2 overflow-hidden"><span class="pill active">Fat burn</span><span class="pill">Mobility</span><span class="pill">Strength</span><span class="pill">Recovery</span></div>
+            </div>
+            <nav class="bottom-nav"><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>Home</div><div class="nav-item active"><svg viewBox="0 0 24 24" class="icon"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Explore</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>Bookings</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>Pass</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</div></nav>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">10. Workout Schedule</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <h2 class="text-[26px] font-extrabold">Classes</h2>
+              <p class="mt-2 text-sm font-semibold text-slate-500">Book any available slot up to one week ahead.</p>
+              <div class="mt-4 grid grid-cols-2 rounded-2xl bg-slate-100 p-1 text-center text-xs font-bold"><span class="py-2 text-slate-500">Categories</span><span class="rounded-xl bg-white py-2 green shadow-sm">Schedule</span></div>
+              <div class="mt-5 flex items-center justify-between"><h2 class="text-[22px] font-extrabold">May 2024</h2><div class="flex gap-2"><div class="circle-btn mini-circle bg-slate-50"><svg viewBox="0 0 24 24" class="icon icon-sm"><path d="m15 18-6-6 6-6"/></svg></div><div class="circle-btn mini-circle bg-slate-50"><svg viewBox="0 0 24 24" class="icon icon-sm"><path d="m9 18 6-6-6-6"/></svg></div></div></div>
+              <div class="mt-4 grid grid-cols-7 gap-2 text-center">
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Mon</p><b class="text-sm">20</b><p class="mt-1 text-[9px] font-bold text-slate-400">9</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Tue</p><b class="text-sm">21</b><p class="mt-1 text-[9px] font-bold text-slate-400">14</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Wed</p><b class="text-sm">22</b><p class="mt-1 text-[9px] font-bold text-slate-400">12</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Thu</p><b class="text-sm">23</b><p class="mt-1 text-[9px] font-bold text-slate-400">16</p></div>
+                <div class="rounded-2xl bg-[#2BB673] py-2 text-white shadow-lg shadow-emerald-100"><p class="text-[10px] font-bold text-white/80">Fri</p><b class="text-sm">24</b><p class="mt-1 text-[9px] font-bold text-white/80">18</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Sat</p><b class="text-sm">25</b><p class="mt-1 text-[9px] font-bold text-slate-400">21</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Sun</p><b class="text-sm">26</b><p class="mt-1 text-[9px] font-bold text-slate-400">11</p></div>
+              </div>
+              <div class="mt-4 flex gap-2 overflow-hidden"><span class="pill active">All day</span><span class="pill">Morning</span><span class="pill">Afternoon</span><span class="pill">Evening</span></div>
+              <div class="section-title"><h3>Friday, 24 May</h3><span class="see-all">18 classes</span></div>
+              <div class="space-y-3">
+                <div class="hair-card flex gap-3 p-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=500&q=80" alt="HIIT Functional" /></div><div class="min-w-0 flex-1"><div class="flex items-start justify-between gap-2"><h4 class="text-sm font-extrabold">HIIT Functional</h4><span class="text-xs font-extrabold green">18:00</span></div><p class="text-xs font-semibold text-slate-500">Sport Life Premium · Anna Ivanova</p><p class="mt-2 text-[11px] font-bold">45 min · 480 kcal <span class="float-right green">Included</span></p><span class="mt-2 inline-flex rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-extrabold text-emerald-600">Use Unlimited pass</span></div></div>
+                <div class="hair-card flex gap-3 p-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=500&q=80" alt="Yoga Flow" /></div><div class="min-w-0 flex-1"><div class="flex items-start justify-between gap-2"><h4 class="text-sm font-extrabold">Yoga Flow</h4><span class="text-xs font-extrabold green">19:00</span></div><p class="text-xs font-semibold text-slate-500">HiitWorks · Oksana Petrenko</p><p class="mt-2 text-[11px] font-bold">55 min · 300 UAH <span class="float-right green">12 spots</span></p></div></div>
+                <div class="hair-card flex gap-3 p-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?auto=format&fit=crop&w=500&q=80" alt="CrossFit Strength" /></div><div class="min-w-0 flex-1"><div class="flex items-start justify-between gap-2"><h4 class="text-sm font-extrabold">CrossFit Strength</h4><span class="text-xs font-extrabold green">20:00</span></div><p class="text-xs font-semibold text-slate-500">Energy Gym · Dmytro Kovalenko</p><p class="mt-2 text-[11px] font-bold">60 min · 400 UAH <span class="float-right green">6 spots</span></p></div></div>
+                <div class="hair-card flex gap-3 p-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1517964603305-11c0f6f66012?auto=format&fit=crop&w=500&q=80" alt="Pilates Core" /></div><div class="min-w-0 flex-1"><div class="flex items-start justify-between gap-2"><h4 class="text-sm font-extrabold">Pilates Core</h4><span class="text-xs font-extrabold green">20:30</span></div><p class="text-xs font-semibold text-slate-500">FitCity · Mariia Sokolova</p><p class="mt-2 text-[11px] font-bold">50 min · 320 UAH <span class="float-right green">5 spots</span></p></div></div>
+              </div>
+            </div>
+            <nav class="bottom-nav"><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>Home</div><div class="nav-item active"><svg viewBox="0 0 24 24" class="icon"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Explore</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>Bookings</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>Pass</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</div></nav>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">11. For Me Schedule</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <h2 class="text-[26px] font-extrabold">For me</h2>
+              <p class="mt-2 text-sm font-semibold text-slate-500">Yoga Pass active · these classes are already covered.</p>
+              <div class="mt-5 flex items-center justify-between"><h3 class="text-[22px] font-extrabold">May 2024</h3><span class="pill active">Yoga only</span></div>
+              <div class="mt-4 grid grid-cols-7 gap-2 text-center">
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Mon</p><b class="text-sm">20</b><p class="mt-1 text-[9px] font-bold text-slate-400">2</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Tue</p><b class="text-sm">21</b><p class="mt-1 text-[9px] font-bold text-slate-400">1</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Wed</p><b class="text-sm">22</b><p class="mt-1 text-[9px] font-bold text-slate-400">3</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Thu</p><b class="text-sm">23</b><p class="mt-1 text-[9px] font-bold text-slate-400">2</p></div>
+                <div class="rounded-2xl bg-[#2BB673] py-2 text-white shadow-lg shadow-emerald-100"><p class="text-[10px] font-bold text-white/80">Fri</p><b class="text-sm">24</b><p class="mt-1 text-[9px] font-bold text-white/80">4</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Sat</p><b class="text-sm">25</b><p class="mt-1 text-[9px] font-bold text-slate-400">5</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Sun</p><b class="text-sm">26</b><p class="mt-1 text-[9px] font-bold text-slate-400">2</p></div>
+              </div>
+              <div class="section-title"><h3>Included classes</h3><span class="see-all">4 today</span></div>
+              <div class="space-y-3">
+                <div class="hair-card flex gap-3 p-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=500&q=80" alt="Yoga Flow" /></div><div class="min-w-0 flex-1"><div class="flex justify-between gap-2"><h4 class="text-sm font-extrabold">Yoga Flow</h4><span class="text-xs font-extrabold green">19:00</span></div><p class="text-xs font-semibold text-slate-500">HiitWorks · Oksana Petrenko</p><p class="mt-2 text-[11px] font-bold">55 min <span class="float-right green">Use pass</span></p></div></div>
+                <div class="hair-card flex gap-3 p-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=500&q=80" alt="Yoga Stretch" /></div><div class="min-w-0 flex-1"><div class="flex justify-between gap-2"><h4 class="text-sm font-extrabold">Yoga Stretch</h4><span class="text-xs font-extrabold green">20:30</span></div><p class="text-xs font-semibold text-slate-500">Sport Life Premium · Olena Savchuk</p><p class="mt-2 text-[11px] font-bold">45 min <span class="float-right green">Use pass</span></p></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">12. Category Schedule</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <div class="flex items-center gap-3"><div class="circle-btn bg-slate-50"><svg viewBox="0 0 24 24" class="icon"><path d="m15 18-6-6 6-6"/></svg></div><div><h2 class="text-[22px] font-extrabold">Yoga</h2><p class="text-xs font-semibold text-slate-500">Choose a class slot</p></div></div>
+              <div class="mt-5 grid grid-cols-7 gap-2 text-center">
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Mon</p><b class="text-sm">20</b><p class="mt-1 text-[9px] font-bold text-slate-400">2</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Tue</p><b class="text-sm">21</b><p class="mt-1 text-[9px] font-bold text-slate-400">1</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Wed</p><b class="text-sm">22</b><p class="mt-1 text-[9px] font-bold text-slate-400">3</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Thu</p><b class="text-sm">23</b><p class="mt-1 text-[9px] font-bold text-slate-400">2</p></div>
+                <div class="rounded-2xl bg-[#2BB673] py-2 text-white shadow-lg shadow-emerald-100"><p class="text-[10px] font-bold text-white/80">Fri</p><b class="text-sm">24</b><p class="mt-1 text-[9px] font-bold text-white/80">6</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Sat</p><b class="text-sm">25</b><p class="mt-1 text-[9px] font-bold text-slate-400">8</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Sun</p><b class="text-sm">26</b><p class="mt-1 text-[9px] font-bold text-slate-400">4</p></div>
+              </div>
+              <div class="mt-4 flex gap-2 overflow-hidden"><span class="pill active">All</span><span class="pill">Flow</span><span class="pill">Stretch</span><span class="pill">Beginner</span></div>
+              <div class="section-title"><h3>Friday, 24 May</h3><span class="see-all">6 Yoga classes</span></div>
+              <div class="space-y-3">
+                <div class="hair-card flex gap-3 p-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=500&q=80" alt="Yoga Flow" /></div><div class="min-w-0 flex-1"><div class="flex justify-between gap-2"><h4 class="text-sm font-extrabold">Yoga Flow</h4><span class="text-xs font-extrabold green">19:00</span></div><p class="text-xs font-semibold text-slate-500">HiitWorks · Oksana Petrenko</p><p class="mt-2 text-[11px] font-bold">300 UAH <span class="float-right green">12 spots</span></p></div></div>
+                <div class="hair-card flex gap-3 p-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=500&q=80" alt="Yoga Stretch" /></div><div class="min-w-0 flex-1"><div class="flex justify-between gap-2"><h4 class="text-sm font-extrabold">Yoga Stretch</h4><span class="text-xs font-extrabold green">20:30</span></div><p class="text-xs font-semibold text-slate-500">Sport Life Premium · Olena Savchuk</p><p class="mt-2 text-[11px] font-bold">Included <span class="float-right green">Use pass</span></p></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">13. Club List</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <h2 class="text-[26px] font-extrabold">Clubs</h2>
+              <p class="mt-2 text-sm font-semibold text-slate-500">Choose a location, then view classes and trainers.</p>
+              <div class="mt-4 flex justify-between"><span class="pill active">All clubs</span><span class="pill">Nearby</span></div>
+              <div class="mt-5 space-y-4">
+                <div class="soft-card flex gap-3 p-3"><div class="thumb h-80 w-96"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=500&q=80" alt="Club" /></div><div><h4 class="text-sm font-extrabold">Sport Life Premium</h4><p class="text-[11px] font-bold text-amber-500">★ 4.9 (230)</p><p class="mt-1 text-[11px] font-semibold text-slate-500">2.4 km · Open until 23:00</p><div class="mt-2 flex flex-wrap gap-1"><span class="amenity">Pool</span><span class="amenity">SPA</span><span class="amenity">Parking</span></div></div></div>
+                <div class="soft-card flex gap-3 p-3"><div class="thumb h-80 w-96"><img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=500&q=80" alt="Club" /></div><div><h4 class="text-sm font-extrabold">HiitWorks</h4><p class="text-[11px] font-bold text-amber-500">★ 4.8 (180)</p><p class="mt-1 text-[11px] font-semibold text-slate-500">1.8 km · Open until 22:00</p><div class="mt-2 flex flex-wrap gap-1"><span class="amenity">Group</span><span class="amenity">Parking</span></div></div></div>
+                <div class="soft-card flex gap-3 p-3"><div class="thumb h-80 w-96"><img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=500&q=80" alt="Club" /></div><div><h4 class="text-sm font-extrabold">Energy Gym</h4><p class="text-[11px] font-bold text-amber-500">★ 4.7 (210)</p><p class="mt-1 text-[11px] font-semibold text-slate-500">2.1 km · 24/7</p><div class="mt-2 flex flex-wrap gap-1"><span class="amenity">Pool</span><span class="amenity">Sauna</span></div></div></div>
+              </div>
+            </div>
+            <nav class="bottom-nav"><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>Home</div><div class="nav-item active"><svg viewBox="0 0 24 24" class="icon"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Explore</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>Bookings</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>Pass</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</div></nav>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">14. Club Details</div>
+          <div class="phone">
+            <div class="h-260 hero-photo rounded-b-[30px] rounded-t-none"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=900&q=90" alt="Club pool" /><div class="absolute left-5 top-11 z-10 circle-btn"><svg viewBox="0 0 24 24" class="icon"><path d="m15 18-6-6 6-6"/></svg></div></div>
+            <div class="scroll !pt-5">
+              <h2 class="text-[24px] font-extrabold">Sport Life Premium</h2>
+              <p class="mt-1 text-xs font-bold text-amber-500">★ 4.9 (230) · 2.4 km</p>
+              <div class="mt-3 flex gap-2"><span class="pill">Pool</span><span class="pill">SPA</span><span class="pill">Sauna</span><span class="pill">Parking</span></div>
+              <p class="mt-5 text-sm font-medium leading-6 text-slate-600">Premium fitness club in the city center with pool, spa zone and group classes.</p>
+              <div class="mt-4 grid grid-cols-3 gap-2"><div class="media h-60 overflow-hidden rounded-2xl"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=300&q=80" alt="Club" /></div><div class="media h-60 overflow-hidden rounded-2xl"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=300&q=80" alt="Gym" /></div><div class="media h-60 overflow-hidden rounded-2xl"><img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=300&q=80" alt="Gym" /></div></div>
+              <div class="mt-5 rounded-2xl bg-slate-50 p-4 text-xs font-semibold text-slate-600">📍 Khreshchatyk 15, Kyiv <span class="float-right green">Show on map</span></div>
+              <div class="btn mt-5">See classes</div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">15. Trainer List</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <h2 class="text-[24px] font-extrabold">Trainers</h2>
+              <div class="input mt-4"><svg viewBox="0 0 24 24" class="icon icon-sm"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search trainers...</div>
+              <div class="mt-4 flex gap-2"><span class="pill active">All</span><span class="pill">Strength</span><span class="pill">Yoga</span><span class="pill">Pilates</span></div>
+              <div class="mt-4 space-y-2">
+                <div class="list-row"><div class="avatar"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=250&q=80" alt="Trainer" /></div><div class="flex-1"><h4 class="text-sm font-extrabold">Anna Ivanova</h4><p class="text-xs font-semibold text-slate-500">HIIT · CrossFit</p><p class="text-[11px] font-bold text-amber-500">★ 4.9 (128)</p></div><svg viewBox="0 0 24 24" class="icon icon-sm text-slate-400"><path d="m9 18 6-6-6-6"/></svg></div>
+                <div class="list-row"><div class="avatar"><img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=250&q=80" alt="Trainer" /></div><div class="flex-1"><h4 class="text-sm font-extrabold">Dmytro Kovalenko</h4><p class="text-xs font-semibold text-slate-500">Strength · Functional</p><p class="text-[11px] font-bold text-amber-500">★ 4.8 (86)</p></div><svg viewBox="0 0 24 24" class="icon icon-sm text-slate-400"><path d="m9 18 6-6-6-6"/></svg></div>
+                <div class="list-row"><div class="avatar"><img src="https://images.unsplash.com/photo-1603988363607-e1e4a66962c6?auto=format&fit=crop&w=250&q=80" alt="Trainer" /></div><div class="flex-1"><h4 class="text-sm font-extrabold">Oksana Petrenko</h4><p class="text-xs font-semibold text-slate-500">Yoga · Pilates</p><p class="text-[11px] font-bold text-amber-500">★ 4.9 (104)</p></div><svg viewBox="0 0 24 24" class="icon icon-sm text-slate-400"><path d="m9 18 6-6-6-6"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">16. Trainer Details</div>
+          <div class="phone">
+            <div class="h-260 hero-photo rounded-b-[30px] rounded-t-none"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=900&q=90" alt="Trainer portrait" /></div>
+            <div class="scroll !pt-5">
+              <h2 class="text-[24px] font-extrabold">Anna Ivanova</h2>
+              <p class="text-sm font-semibold text-slate-500">HIIT · CrossFit · Functional</p>
+              <p class="mt-1 text-sm font-bold text-amber-500">★ 4.9 (128 reviews)</p>
+              <p class="mt-5 text-sm font-medium leading-6 text-slate-600">12 years of experience in functional training, Master of Sport in athletics.</p>
+              <div class="section-title"><h3>Next workouts</h3><span class="see-all">See all</span></div>
+              <div class="hair-card flex gap-3 p-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=500&q=80" alt="Workout" /></div><div class="flex-1"><h4 class="text-sm font-extrabold">HIIT Functional</h4><p class="text-xs font-semibold text-slate-500">24 May · 18:00</p><p class="text-[11px] font-bold green">8 spots left</p></div></div>
+              <div class="btn mt-5">View Anna’s schedule</div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">17. Trainer Schedule</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <div class="flex items-center gap-3"><div class="circle-btn bg-slate-50"><svg viewBox="0 0 24 24" class="icon"><path d="m15 18-6-6 6-6"/></svg></div><div><h2 class="text-[22px] font-extrabold">Anna Ivanova</h2><p class="text-xs font-semibold text-slate-500">Trainer schedule</p></div></div>
+              <div class="mt-5 flex items-center justify-between"><h3 class="text-[22px] font-extrabold">May 2024</h3><div class="flex gap-2"><div class="circle-btn mini-circle bg-slate-50"><svg viewBox="0 0 24 24" class="icon icon-sm"><path d="m15 18-6-6 6-6"/></svg></div><div class="circle-btn mini-circle bg-slate-50"><svg viewBox="0 0 24 24" class="icon icon-sm"><path d="m9 18 6-6-6-6"/></svg></div></div></div>
+              <div class="mt-4 grid grid-cols-7 gap-2 text-center">
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Mon</p><b class="text-sm">20</b><p class="mt-1 text-[9px] font-bold text-slate-400">2</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Tue</p><b class="text-sm">21</b><p class="mt-1 text-[9px] font-bold text-slate-400">3</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Wed</p><b class="text-sm">22</b><p class="mt-1 text-[9px] font-bold text-slate-400">1</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Thu</p><b class="text-sm">23</b><p class="mt-1 text-[9px] font-bold text-slate-400">2</p></div>
+                <div class="rounded-2xl bg-[#2BB673] py-2 text-white shadow-lg shadow-emerald-100"><p class="text-[10px] font-bold text-white/80">Fri</p><b class="text-sm">24</b><p class="mt-1 text-[9px] font-bold text-white/80">4</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Sat</p><b class="text-sm">25</b><p class="mt-1 text-[9px] font-bold text-slate-400">3</p></div>
+                <div class="rounded-2xl bg-slate-50 py-2"><p class="text-[10px] font-bold text-slate-400">Sun</p><b class="text-sm">26</b><p class="mt-1 text-[9px] font-bold text-slate-400">0</p></div>
+              </div>
+              <div class="mt-4 flex gap-2 overflow-hidden"><span class="pill active">All</span><span class="pill">Sport Life</span><span class="pill">HiitWorks</span><span class="pill">Evening</span></div>
+              <div class="section-title"><h3>Friday, 24 May</h3><span class="see-all">4 classes</span></div>
+              <div class="space-y-3">
+                <div class="hair-card flex gap-3 p-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=500&q=80" alt="HIIT Functional" /></div><div class="min-w-0 flex-1"><div class="flex items-start justify-between gap-2"><h4 class="text-sm font-extrabold">HIIT Functional</h4><span class="text-xs font-extrabold green">18:00</span></div><p class="text-xs font-semibold text-slate-500">Sport Life Premium · 8 spots left</p><p class="mt-2 text-[11px] font-bold">45 min · included <span class="float-right green">Use pass</span></p></div></div>
+                <div class="hair-card flex gap-3 p-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=80" alt="HIIT Advanced" /></div><div class="min-w-0 flex-1"><div class="flex items-start justify-between gap-2"><h4 class="text-sm font-extrabold">HIIT Advanced</h4><span class="text-xs font-extrabold green">19:30</span></div><p class="text-xs font-semibold text-slate-500">HiitWorks · 5 spots left</p><p class="mt-2 text-[11px] font-bold">45 min · 400 UAH</p></div></div>
+                <div class="hair-card flex gap-3 p-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?auto=format&fit=crop&w=500&q=80" alt="Functional Strength" /></div><div class="min-w-0 flex-1"><div class="flex items-start justify-between gap-2"><h4 class="text-sm font-extrabold">Functional Strength</h4><span class="text-xs font-extrabold green">20:30</span></div><p class="text-xs font-semibold text-slate-500">Sport Life Premium · 6 spots left</p><p class="mt-2 text-[11px] font-bold">50 min · included <span class="float-right green">Use pass</span></p></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">18. Class Details</div>
+          <div class="phone">
+            <div class="h-[292px] hero-photo rounded-b-[30px] rounded-t-none">
+              <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=900&q=90" alt="Functional training" />
+              <div class="absolute left-5 top-11 z-10 circle-btn"><svg viewBox="0 0 24 24" class="icon"><path d="m15 18-6-6 6-6"/></svg></div>
+              <div class="absolute right-5 top-11 z-10 flex flex-col gap-3"><div class="circle-btn"><svg viewBox="0 0 24 24" class="icon"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div><div class="circle-btn"><svg viewBox="0 0 24 24" class="icon"><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v14"/></svg></div></div>
+            </div>
+            <div class="scroll !pt-5">
+              <h2 class="text-[25px] font-extrabold">HIIT Functional</h2>
+              <p class="mt-2 text-sm font-semibold">Friday, 24 May · 18:00 – 18:45</p>
+              <div class="mt-4 grid grid-cols-4 gap-2 text-center text-[11px] font-bold text-slate-600"><span>🔥<br />480 kcal</span><span>⏱<br />45 min</span><span>💪<br />Intermediate</span><span class="green">8 spots</span></div>
+              <div class="section-title"><h3>Club</h3></div>
+              <div class="hair-card flex items-center gap-3 p-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=500&q=80" alt="Sport Life Premium" /></div><div><h4 class="text-sm font-extrabold">Sport Life Premium</h4><p class="text-xs font-semibold text-slate-500">Khreshchatyk 15 · 2.4 km</p></div></div>
+              <div class="section-title"><h3>Trainer</h3></div>
+              <div class="list-row"><div class="avatar"><img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=250&q=80" alt="Anna Ivanova" /></div><div><h4 class="text-sm font-extrabold">Anna Ivanova</h4><p class="text-xs font-semibold text-slate-500">HIIT · CrossFit · 4.9 rating</p></div></div>
+              <div class="mt-4 rounded-2xl bg-emerald-50 p-4 text-xs font-extrabold green">Included with Unlimited pass · no payment needed</div>
+              <div class="btn mt-5">Use pass and book</div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">19. Yoga Class Details</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <div class="flex items-center gap-3"><div class="circle-btn bg-slate-50"><svg viewBox="0 0 24 24" class="icon"><path d="m15 18-6-6 6-6"/></svg></div><div><h2 class="text-[22px] font-extrabold">Yoga Flow</h2><p class="text-xs font-semibold text-slate-500">Friday, 24 May · 19:00 – 19:55</p></div></div>
+              <div class="hero-photo mt-5 h-190"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=80" alt="Yoga Flow" /><div class="hero-content"><span class="pill bg-white/20 text-white">12 spots left</span><h3 class="mt-3 text-[24px] font-extrabold">Yoga Flow</h3><p class="mt-1 text-sm font-semibold text-white/82">Beginner friendly · calm intensity</p></div></div>
+              <div class="mt-5 grid grid-cols-3 gap-2 text-center text-[11px] font-bold text-slate-600"><span>🧘<br />Yoga</span><span>⏱<br />55 min</span><span>🔥<br />300 kcal</span></div>
+              <div class="section-title"><h3>Details</h3></div>
+              <div class="hair-card flex items-center gap-3 p-3"><div class="avatar trainer-avatar"><img src="https://images.unsplash.com/photo-1603988363607-e1e4a66962c6?auto=format&fit=crop&w=250&q=80" alt="Oksana Petrenko" /></div><div><h4 class="text-sm font-extrabold">Oksana Petrenko</h4><p class="text-xs font-semibold text-slate-500">HiitWorks · Podil</p></div></div>
+              <div class="mt-4 rounded-2xl bg-amber-50 p-4 text-xs font-extrabold text-amber-700">No Yoga pass active · one-time class is 300 UAH</div>
+              <div class="btn mt-5">Continue to booking</div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">20. Booking</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <h2 class="text-[22px] font-extrabold">Review your booking</h2>
+              <div class="mt-8 space-y-1">
+                <div class="list-row"><span class="text-sm font-semibold text-slate-500">Workout</span><b class="ml-auto text-sm">HIIT Functional</b></div>
+                <div class="list-row"><span class="text-sm font-semibold text-slate-500">Trainer</span><b class="ml-auto text-sm">Anna Ivanova</b></div>
+                <div class="list-row"><span class="text-sm font-semibold text-slate-500">Club</span><b class="ml-auto max-w-[160px] text-right text-sm">Sport Life Premium</b></div>
+                <div class="list-row"><span class="text-sm font-semibold text-slate-500">Date</span><b class="ml-auto text-sm">24 May 2024</b></div>
+                <div class="list-row"><span class="text-sm font-semibold text-slate-500">Time</span><b class="ml-auto text-sm">18:00 – 18:45</b></div>
+                <div class="list-row"><span class="text-sm font-semibold text-slate-500">Access</span><b class="ml-auto text-sm green">Unlimited pass</b></div>
+                <div class="list-row"><span class="text-sm font-semibold text-slate-500">Price</span><b class="ml-auto text-sm line-through text-slate-400">350 UAH</b></div>
+                <div class="rounded-2xl bg-emerald-50 p-4 text-left text-sm font-extrabold green">No payment needed. This booking uses your active membership.</div>
+                <div class="list-row"><span class="text-base font-extrabold">Total due</span><b class="ml-auto text-base green">0 UAH</b></div>
+              </div>
+              <div class="btn mt-8">Use pass and confirm</div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">21. Booking · No Pass</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <h2 class="text-[22px] font-extrabold">Review your booking</h2>
+              <div class="mt-6 space-y-1">
+                <div class="list-row"><span class="text-sm font-semibold text-slate-500">Workout</span><b class="ml-auto text-sm">Yoga Flow</b></div>
+                <div class="list-row"><span class="text-sm font-semibold text-slate-500">Trainer</span><b class="ml-auto text-sm">Oksana Petrenko</b></div>
+                <div class="list-row"><span class="text-sm font-semibold text-slate-500">Club</span><b class="ml-auto text-sm">HiitWorks</b></div>
+                <div class="list-row"><span class="text-sm font-semibold text-slate-500">Time</span><b class="ml-auto text-sm">24 May · 19:00</b></div>
+                <div class="list-row"><span class="text-sm font-semibold text-slate-500">Drop-in price</span><b class="ml-auto text-sm">300 UAH</b></div>
+              </div>
+              <div class="soft-card mt-6 border-[#2BB673] bg-emerald-50 p-4">
+                <div class="flex justify-between"><div><h3 class="text-base font-extrabold">Yoga Pass</h3><p class="mt-1 text-xs font-semibold text-slate-600">8 Yoga classes · valid 30 days</p></div><span class="pill active">Best value</span></div>
+                <div class="mt-4 flex items-end justify-between"><div><p class="text-xs font-semibold text-slate-500">From</p><b class="text-xl">990 UAH</b></div><p class="text-xs font-extrabold green">Save after 4 visits</p></div>
+              </div>
+              <div class="mt-5 grid grid-cols-2 gap-3"><div class="btn btn-muted border border-slate-200">Pay 300 UAH</div><div class="btn">Buy pass</div></div>
+              <p class="mt-4 text-center text-xs font-semibold text-slate-500">You can also continue with one-time payment.</p>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">22. Booking Success</div>
+          <div class="phone">
+            <div class="scroll flex flex-col">
+              <div class="ml-auto circle-btn bg-slate-100"><svg viewBox="0 0 24 24" class="icon"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></div>
+              <div class="mt-16 text-center">
+                <div class="mx-auto grid h-80 w-80 place-items-center rounded-full bg-[#2BB673] text-white"><svg viewBox="0 0 24 24" class="icon icon-lg"><path d="M20 6 9 17l-5-5"/></svg></div>
+                <h2 class="mt-6 text-[24px] font-extrabold">You’re booked!</h2>
+                <p class="mt-2 text-sm font-medium text-slate-500">We’ve sent the details to your email</p>
+              </div>
+              <div class="soft-card mt-8 p-4">
+                <div class="flex gap-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=500&q=80" alt="Workout" /></div><div><h4 class="text-sm font-extrabold">HIIT Functional</h4><p class="text-xs font-semibold text-slate-500">24 May · 18:00</p><p class="text-xs font-semibold text-slate-500">Sport Life Premium</p></div></div>
+              </div>
+              <div class="btn mt-6">View Booking</div>
+              <div class="mt-5 text-center text-sm font-extrabold green">Add to calendar</div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">23. Memberships</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <h2 class="text-[22px] font-extrabold">Choose your plan</h2>
+              <div class="mt-5 space-y-4">
+                <div class="soft-card border-[#2BB673] bg-emerald-50 p-4"><div class="flex justify-between"><h3 class="text-lg font-extrabold">Unlimited</h3><span class="pill active">Most popular</span></div><p class="mt-1 text-sm font-extrabold green">1490 UAH / month</p><p class="mt-4 text-xs font-semibold text-slate-600">All clubs<br />Unlimited visits<br />Cancel anytime</p></div>
+                <div class="soft-card p-4"><h3 class="text-lg font-extrabold">8 Visits</h3><p class="mt-1 text-sm font-extrabold">990 UAH / month</p><p class="mt-4 text-xs font-semibold text-slate-500">8 visits per month<br />Valid for 30 days</p></div>
+                <div class="soft-card p-4"><h3 class="text-lg font-extrabold">4 Visits</h3><p class="mt-1 text-sm font-extrabold">500 UAH / month</p><p class="mt-4 text-xs font-semibold text-slate-500">4 visits per month<br />Valid for 30 days</p></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">24. Membership Details</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <div class="rounded-[24px] bg-gradient-to-br from-[#2BB673] to-[#168C50] p-5 text-white shadow-xl shadow-emerald-200">
+                <div class="flex justify-between"><div><h2 class="text-[24px] font-extrabold">Unlimited</h2><p class="text-sm font-semibold text-white/80">Active</p></div><svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+                <div class="mt-10 flex justify-between"><span class="text-sm font-semibold text-white/80">Expires</span><b class="text-lg">24 Dec 2024</b></div>
+              </div>
+              <h3 class="mt-7 text-base font-extrabold">Plan details</h3>
+              <div class="mt-3 space-y-3 text-sm font-semibold text-slate-600"><p>✓ All clubs in the city</p><p>✓ Unlimited visits</p><p>✓ Group classes included</p><p>✓ Cancel anytime</p></div>
+              <h3 class="mt-8 text-base font-extrabold">Your pass</h3>
+              <div class="soft-card mt-3 p-5 text-center"><div class="qr"></div><p class="mt-4 text-xs font-semibold text-slate-500">Show this QR code at the club</p></div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">25. Purchase History</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <h2 class="text-[24px] font-extrabold">Purchase History</h2>
+              <div class="mt-5 space-y-2">
+                <div class="list-row"><div class="status-dot"><svg viewBox="0 0 24 24" class="icon icon-sm"><path d="M20 6 9 17l-5-5"/></svg></div><div><h4 class="text-sm font-extrabold">Unlimited</h4><p class="text-xs font-semibold green">Paid</p></div><b class="ml-auto text-sm">1490 UAH</b></div>
+                <div class="list-row"><div class="status-dot"><svg viewBox="0 0 24 24" class="icon icon-sm"><path d="M20 6 9 17l-5-5"/></svg></div><div><h4 class="text-sm font-extrabold">HIIT Functional</h4><p class="text-xs font-semibold green">Paid</p></div><b class="ml-auto text-sm">350 UAH</b></div>
+                <div class="list-row"><div class="status-dot"><svg viewBox="0 0 24 24" class="icon icon-sm"><path d="M20 6 9 17l-5-5"/></svg></div><div><h4 class="text-sm font-extrabold">Yoga Flow</h4><p class="text-xs font-semibold green">Paid</p></div><b class="ml-auto text-sm">300 UAH</b></div>
+                <div class="list-row"><div class="status-dot"><svg viewBox="0 0 24 24" class="icon icon-sm"><path d="M20 6 9 17l-5-5"/></svg></div><div><h4 class="text-sm font-extrabold">8 Visits</h4><p class="text-xs font-semibold green">Paid</p></div><b class="ml-auto text-sm">990 UAH</b></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">26. QR Pass</div>
+          <div class="phone">
+            <div class="scroll text-center">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <h2 class="mt-10 text-[24px] font-extrabold">Sport Life Premium</h2>
+              <p class="mt-2 text-sm font-medium text-slate-500">Show this QR code at the entrance</p>
+              <div class="mt-16"><div class="qr"></div></div>
+              <p class="mt-8 text-xs font-semibold text-slate-500">This code refreshes every 30 seconds</p>
+              <div class="mx-auto mt-8 grid h-48 w-48 place-items-center rounded-full border border-emerald-200 text-sm font-extrabold green">25</div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">27. My Schedule</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <div class="flex items-center justify-between"><svg viewBox="0 0 24 24" class="icon"><path d="m15 18-6-6 6-6"/></svg><h2 class="font-extrabold">May 2024</h2><svg viewBox="0 0 24 24" class="icon"><path d="m9 18 6-6-6-6"/></svg></div>
+              <div class="mt-5 grid grid-cols-7 gap-2 text-center text-[11px] font-bold text-slate-500"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><span>20</span><span>21</span><span>22</span><span>23</span><span class="rounded-full bg-[#2BB673] py-1 text-white">24</span><span>25</span><span>26</span></div>
+              <h3 class="mt-8 text-base font-extrabold">Upcoming</h3>
+              <div class="mt-3 space-y-3"><div class="hair-card flex gap-3 p-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=500&q=80" alt="HIIT" /></div><div><h4 class="text-sm font-extrabold">HIIT Functional</h4><p class="text-xs font-semibold text-slate-500">Today, 18:00<br />Sport Life Premium</p></div></div><div class="hair-card flex gap-3 p-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=500&q=80" alt="Yoga" /></div><div><h4 class="text-sm font-extrabold">Yoga Flow</h4><p class="text-xs font-semibold text-slate-500">Tomorrow, 19:00<br />HiitWorks</p></div></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">28. Favorites</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <h2 class="text-[24px] font-extrabold">Favorites</h2>
+              <div class="mt-5 grid grid-cols-3 rounded-2xl bg-slate-100 p-1 text-center text-xs font-bold"><span class="rounded-xl bg-white py-2 green shadow-sm">Classes</span><span class="py-2 text-slate-500">Clubs</span><span class="py-2 text-slate-500">Trainers</span></div>
+              <div class="mt-5 space-y-2">
+                <div class="list-row"><div class="mini-thumb"><img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=300&q=80" alt="Workout" /></div><div><h4 class="text-sm font-extrabold">Functional Training</h4><p class="text-xs font-semibold text-slate-500">45 хв · Марина</p></div><svg viewBox="0 0 24 24" class="icon ml-auto fill-[#2BB673] text-[#2BB673]"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg></div>
+                <div class="list-row"><div class="mini-thumb"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=300&q=80" alt="Yoga" /></div><div><h4 class="text-sm font-extrabold">Yoga Stretch</h4><p class="text-xs font-semibold text-slate-500">55 хв · Олена</p></div><svg viewBox="0 0 24 24" class="icon ml-auto fill-[#2BB673] text-[#2BB673]"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">29. Statistics</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <div class="flex justify-between"><h2 class="text-[22px] font-extrabold">Your progress</h2><span class="pill">This month</span></div>
+              <div class="mt-5 grid grid-cols-3 gap-3"><div class="rounded-2xl bg-emerald-50 p-4 text-center"><b class="text-xl green">54</b><p class="text-[10px] font-bold text-slate-500">Workouts</p></div><div class="rounded-2xl bg-slate-50 p-4 text-center"><b class="text-xl">38 h</b><p class="text-[10px] font-bold text-slate-500">Training</p></div><div class="rounded-2xl bg-slate-50 p-4 text-center"><b class="text-xl">12 480</b><p class="text-[10px] font-bold text-slate-500">Calories</p></div></div>
+              <div class="soft-card mt-8 p-5"><p class="text-xs font-bold text-slate-400">Fit heat</p><div class="mt-8 flex h-220 items-end justify-between gap-3"><span class="h-80 flex-1 rounded-t-xl bg-emerald-300"></span><span class="h-120 flex-1 rounded-t-xl bg-emerald-500"></span><span class="h-96 flex-1 rounded-t-xl bg-emerald-200"></span><span class="h-150 flex-1 rounded-t-xl bg-emerald-500"></span><span class="h-180 flex-1 rounded-t-xl bg-emerald-300"></span><span class="h-135 flex-1 rounded-t-xl bg-emerald-500"></span></div><div class="mt-4 flex justify-between text-[10px] font-bold text-slate-400"><span>1 May</span><span>8 May</span><span>15 May</span><span>22 May</span></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">30. Notifications</div>
+          <div class="phone">
+            <div class="scroll">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <h2 class="text-[24px] font-extrabold">Notifications</h2>
+              <div class="mt-5 grid grid-cols-2 rounded-2xl bg-slate-100 p-1 text-center text-xs font-bold"><span class="rounded-xl bg-white py-2 green shadow-sm">All</span><span class="py-2 text-slate-500">Unread</span></div>
+              <div class="mt-5 space-y-1"><div class="list-row"><div class="status-dot"><svg viewBox="0 0 24 24" class="icon icon-sm"><path d="M20 6 9 17l-5-5"/></svg></div><div><h4 class="text-sm font-extrabold">Booking confirmed</h4><p class="text-xs font-semibold text-slate-500">HIIT Functional · Today, 18:00</p></div><span class="ml-auto text-[10px] font-bold text-slate-400">Now</span></div><div class="list-row"><div class="status-dot bg-orange-50 text-orange-500"><svg viewBox="0 0 24 24" class="icon icon-sm"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><h4 class="text-sm font-extrabold">Price drop</h4><p class="text-xs font-semibold text-slate-500">Yoga Flow is now 250 UAH</p></div></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">31. Profile</div>
+          <div class="phone">
+            <div class="scroll text-center">
+              <div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div>
+              <div class="mx-auto avatar profile-photo"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=250&q=80" alt="Profile" /></div>
+              <h2 class="mt-4 text-[22px] font-extrabold">Stanislav</h2>
+              <p class="text-xs font-semibold text-slate-500">stanislav@example.com</p>
+              <div class="mt-6 rounded-2xl bg-emerald-50 p-4 text-left"><div class="flex items-center gap-3"><svg viewBox="0 0 24 24" class="icon green"><path d="M20 6 9 17l-5-5"/></svg><div><h4 class="text-sm font-extrabold green">Unlimited</h4><p class="text-xs font-semibold text-slate-500">Active</p></div><svg viewBox="0 0 24 24" class="icon icon-sm ml-auto"><path d="m9 18 6-6-6-6"/></svg></div></div>
+              <div class="soft-card mt-5 p-2 text-left"><div class="list-row px-2"><span class="font-semibold">My Schedule</span><svg viewBox="0 0 24 24" class="icon icon-sm ml-auto"><path d="m9 18 6-6-6-6"/></svg></div><div class="list-row px-2"><span class="font-semibold">Purchase History</span><svg viewBox="0 0 24 24" class="icon icon-sm ml-auto"><path d="m9 18 6-6-6-6"/></svg></div><div class="list-row px-2"><span class="font-semibold">Favorites</span><svg viewBox="0 0 24 24" class="icon icon-sm ml-auto"><path d="m9 18 6-6-6-6"/></svg></div><div class="list-row px-2"><span class="font-semibold">Settings</span><svg viewBox="0 0 24 24" class="icon icon-sm ml-auto"><path d="m9 18 6-6-6-6"/></svg></div></div>
+            </div>
+            <nav class="bottom-nav"><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>Home</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Explore</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>Bookings</div><div class="nav-item"><svg viewBox="0 0 24 24" class="icon"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>Pass</div><div class="nav-item active"><svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</div></nav>
+          </div>
+        </article>
+
+        <article>
+          <div class="screen-label">32. Settings</div>
+          <div class="phone"><div class="scroll"><div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div><h2 class="text-[24px] font-extrabold">Settings</h2><div class="soft-card mt-6 p-2"><div class="list-row px-2"><span>Personal Information</span><svg viewBox="0 0 24 24" class="icon icon-sm ml-auto"><path d="m9 18 6-6-6-6"/></svg></div><div class="list-row px-2"><span>Payment Methods</span><svg viewBox="0 0 24 24" class="icon icon-sm ml-auto"><path d="m9 18 6-6-6-6"/></svg></div><div class="list-row px-2"><span>Notifications</span><svg viewBox="0 0 24 24" class="icon icon-sm ml-auto"><path d="m9 18 6-6-6-6"/></svg></div><div class="list-row px-2"><span>Privacy</span><svg viewBox="0 0 24 24" class="icon icon-sm ml-auto"><path d="m9 18 6-6-6-6"/></svg></div><div class="list-row px-2"><span>Language</span><b class="ml-auto text-xs text-slate-500">English</b></div><div class="list-row px-2"><span>Dark Mode</span><span class="ml-auto h-24 w-44 rounded-full bg-slate-200 p-1"><i class="block h-22 w-22 rounded-full bg-white shadow"></i></span></div></div><p class="mt-8 text-sm font-extrabold text-red-500">Log out</p></div></div>
+        </article>
+
+        <article>
+          <div class="screen-label">33. Support</div>
+          <div class="phone"><div class="scroll"><div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div><h2 class="text-[24px] font-extrabold">How can we help?</h2><div class="soft-card mt-7 p-2"><div class="list-row px-2"><svg viewBox="0 0 24 24" class="icon icon-sm text-slate-500"><circle cx="12" cy="12" r="10"/></svg><span class="font-semibold">FAQ</span><svg viewBox="0 0 24 24" class="icon icon-sm ml-auto"><path d="m9 18 6-6-6-6"/></svg></div><div class="list-row px-2"><svg viewBox="0 0 24 24" class="icon icon-sm text-slate-500"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg><span class="font-semibold">Contact Us</span><svg viewBox="0 0 24 24" class="icon icon-sm ml-auto"><path d="m9 18 6-6-6-6"/></svg></div><div class="list-row px-2"><svg viewBox="0 0 24 24" class="icon icon-sm text-slate-500"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4"/></svg><span class="font-semibold">Chat with Support</span><svg viewBox="0 0 24 24" class="icon icon-sm ml-auto"><path d="m9 18 6-6-6-6"/></svg></div><div class="list-row px-2"><svg viewBox="0 0 24 24" class="icon icon-sm text-slate-500"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg><span class="font-semibold">Report a Problem</span><svg viewBox="0 0 24 24" class="icon icon-sm ml-auto"><path d="m9 18 6-6-6-6"/></svg></div></div></div></div>
+        </article>
+
+        <article>
+          <div class="screen-label">34. Offers</div>
+          <div class="phone"><div class="scroll"><div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div><h2 class="text-[24px] font-extrabold">Special offers</h2><div class="mt-5 space-y-4"><div class="soft-card overflow-hidden bg-red-50"><div class="flex"><div class="p-5"><b class="text-2xl text-red-500">-20%</b><h3 class="mt-2 text-base font-extrabold">For new members</h3><p class="mt-1 text-xs font-semibold text-slate-600">Get 20% off your first month</p></div><img class="ml-auto h-130 w-130 object-cover" src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=300&q=80" alt="Offer" /></div></div><div class="soft-card overflow-hidden bg-rose-50"><div class="flex"><div class="p-5"><b class="text-xl text-rose-500">Refer a friend</b><p class="mt-2 text-xs font-semibold text-slate-600">Get 200 UAH for you and your friend</p></div><img class="ml-auto h-130 w-130 object-cover" src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=300&q=80" alt="Gift" /></div></div></div></div></div>
+        </article>
+
+        <article>
+          <div class="screen-label">35. Map</div>
+          <div class="phone"><div class="relative h-full map-bg"><div class="status absolute left-5 right-5 top-5 z-10"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div><div class="absolute left-5 right-5 top-16 z-10 input bg-white/95"><svg viewBox="0 0 24 24" class="icon icon-sm"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search nearby clubs</div><div class="absolute left-88 top-220 grid h-42 w-42 place-items-center rounded-full bg-[#2BB673] text-white shadow-xl">⌖</div><div class="absolute right-74 top-330 grid h-42 w-42 place-items-center rounded-full bg-[#2BB673] text-white shadow-xl">⌖</div><div class="absolute left-190 top-450 grid h-42 w-42 place-items-center rounded-full bg-[#2BB673] text-white shadow-xl">⌖</div><div class="absolute bottom-28 left-5 right-5 soft-card flex gap-3 p-3"><div class="thumb"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=500&q=80" alt="Club" /></div><div><h4 class="text-sm font-extrabold">Sport Life Premium</h4><p class="text-xs font-bold text-amber-500">★ 4.9</p><p class="text-xs font-semibold text-slate-500">2.4 km · Open</p></div></div></div></div>
+        </article>
+
+        <article>
+          <div class="screen-label">36. Reviews</div>
+          <div class="phone"><div class="scroll"><div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div><h2 class="text-[22px] font-extrabold">Sport Life Premium</h2><p class="mt-1 text-sm font-semibold text-slate-500">4.9 (230 reviews)</p><div class="soft-card mt-5 p-5"><div class="text-[48px] font-extrabold leading-none">4.9</div><div class="mt-2 text-amber-400">★★★★★</div><div class="mt-5 space-y-2"><span class="block h-6 rounded-full bg-amber-300"></span><span class="block h-6 w-4/5 rounded-full bg-amber-200"></span><span class="block h-6 w-2/5 rounded-full bg-amber-100"></span></div></div><div class="mt-5 list-row"><div class="avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=250&q=80" alt="Reviewer" /></div><div><h4 class="text-sm font-extrabold">Olena</h4><p class="text-xs font-medium leading-5 text-slate-600">Great club. Clean, spacious and professional trainers.</p></div></div></div></div>
+        </article>
+
+        <article>
+          <div class="screen-label">37. Achievements</div>
+          <div class="phone"><div class="scroll"><div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div><h2 class="text-[24px] font-extrabold">Your achievements</h2><div class="mt-6 space-y-4"><div class="list-row"><div class="grid h-52 w-52 place-items-center rounded-full bg-amber-100 text-2xl">🏅</div><div><h4 class="text-sm font-extrabold">First Workout</h4><p class="text-xs font-semibold text-slate-500">Complete your first workout</p></div></div><div class="list-row"><div class="grid h-52 w-52 place-items-center rounded-full bg-red-100 text-2xl">🔥</div><div><h4 class="text-sm font-extrabold">10 Workouts</h4><p class="text-xs font-semibold text-slate-500">Complete 10 workouts</p></div></div><div class="list-row"><div class="grid h-52 w-52 place-items-center rounded-full bg-blue-100 text-2xl">💎</div><div><h4 class="text-sm font-extrabold">5 Clubs</h4><p class="text-xs font-semibold text-slate-500">Visit 5 different clubs</p></div></div><div class="list-row"><div class="grid h-52 w-52 place-items-center rounded-full bg-emerald-100 text-2xl">⚡</div><div><h4 class="text-sm font-extrabold">7 Day Streak</h4><p class="text-xs font-semibold text-slate-500">Train 7 days in a row</p></div></div></div></div></div>
+        </article>
+
+        <article>
+          <div class="screen-label">38. Goals</div>
+          <div class="phone"><div class="scroll"><div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div><h2 class="text-[24px] font-extrabold">Your goals</h2><div class="mt-7 space-y-4"><div class="soft-card p-4"><div class="flex justify-between"><b>Workouts</b><span class="green font-extrabold">12 / 20</span></div><div class="mt-3 h-8 rounded-full bg-slate-100"><div class="h-8 w-3/5 rounded-full bg-[#2BB673]"></div></div><p class="mt-2 text-xs font-semibold text-slate-500">Your monthly workout target</p></div><div class="soft-card p-4"><div class="flex justify-between"><b>Calories</b><span class="green font-extrabold">12 460 / 20 000</span></div><div class="mt-3 h-8 rounded-full bg-slate-100"><div class="h-8 w-[62%] rounded-full bg-[#2BB673]"></div></div></div><div class="soft-card p-4"><div class="flex justify-between"><b>Training time</b><span class="green font-extrabold">38 / 60 h</span></div><div class="mt-3 h-8 rounded-full bg-slate-100"><div class="h-8 w-[64%] rounded-full bg-[#2BB673]"></div></div></div></div></div></div>
+        </article>
+
+        <article>
+          <div class="screen-label">39. Payment Methods</div>
+          <div class="phone"><div class="scroll"><div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div><h2 class="text-[24px] font-extrabold">Payment Methods</h2><div class="mt-6 rounded-[24px] bg-gradient-to-br from-slate-950 to-slate-700 p-5 text-white shadow-xl"><p class="text-xs font-semibold text-white/60">Visa Platinum</p><p class="mt-12 text-xl font-extrabold">•••• 2408</p><div class="mt-8 flex justify-between text-xs font-semibold text-white/70"><span>Stanislav</span><span>09/28</span></div></div><div class="soft-card mt-5 p-2"><div class="list-row px-2"><span class="font-semibold">Apple Pay</span><span class="ml-auto green font-bold">Active</span></div><div class="list-row px-2"><span class="font-semibold">Google Pay</span><svg viewBox="0 0 24 24" class="icon icon-sm ml-auto"><path d="m9 18 6-6-6-6"/></svg></div></div><div class="btn mt-8">Add new card</div></div></div>
+        </article>
+
+        <article>
+          <div class="screen-label">40. Check-in</div>
+          <div class="phone"><div class="scroll flex flex-col text-center"><div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div><div class="mt-28"><div class="mx-auto grid h-104 w-104 place-items-center rounded-full bg-[#2BB673] text-white"><svg viewBox="0 0 24 24" class="icon icon-lg"><path d="M20 6 9 17l-5-5"/></svg></div><h2 class="mt-7 text-[28px] font-extrabold">Checked in!</h2><p class="mt-2 text-sm font-semibold text-slate-500">Enjoy your workout</p></div><div class="soft-card mt-12 p-5 text-left"><h3 class="font-extrabold">HIIT Functional</h3><p class="mt-2 text-sm font-semibold text-slate-500">Sport Life Premium</p><p class="mt-4 text-xs font-bold text-slate-500">18:00 · 24 May 2024</p></div></div></div>
+        </article>
+
+        <article>
+          <div class="screen-label">41. Empty State</div>
+          <div class="phone"><div class="scroll flex flex-col text-center"><div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div><div class="mt-36"><div class="mx-auto grid h-132 w-132 place-items-center rounded-full bg-emerald-50"><svg viewBox="0 0 24 24" class="icon icon-lg green"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h2 class="mt-8 text-xl font-extrabold">No workouts found</h2><p class="mx-auto mt-2 max-w-[230px] text-sm font-medium leading-6 text-slate-500">Try changing your filters or explore other dates.</p></div><div class="btn mt-auto">Explore Workouts</div></div></div>
+        </article>
+
+        <article>
+          <div class="screen-label">42. Error State</div>
+          <div class="phone"><div class="scroll flex flex-col text-center"><div class="status"><span>9:41</span><span class="status-icons"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="bar"></span></span></div><div class="mt-36"><div class="mx-auto grid h-132 w-132 place-items-center rounded-full bg-red-50"><svg viewBox="0 0 24 24" class="icon icon-lg text-red-500"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div><h2 class="mt-8 text-xl font-extrabold">Something went wrong</h2><p class="mx-auto mt-2 max-w-[230px] text-sm font-medium leading-6 text-slate-500">Please try again later.</p></div><div class="btn mt-auto">Try again</div></div></div>
+        </article>
+      </section>
+    </main>
   </body>
 </html>
